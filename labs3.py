@@ -15,139 +15,141 @@ total_price = lambda: sum(products[item]["price"] for item in cart)
 def after_delete_menu():
     while True:
         choice = input(
-            "Pay - 1, add product - 2, delete item - 3, "
-            "view cart - 4, exit - 0: "
+            "Оплатити — 1, додати товар — 2, видалити товар — 3, "
+            "переглянути кошик — 4, вийти — 0: "
         )
 
         if choice == "1":
             if not cart:
-                print("There is nothing to pay for. Cart is empty.")
+                print("Немає за що платити. Кошик порожній.")
                 continue
 
-            print(f"Total: {total_price():.2f} UAH")
-            print("Thank u for your purchase!")
+            print(f"Разом: {total_price():.2f} грн")
+            print("Дякуємо за покупку!")
             cart.clear()
             return
 
         elif choice == "2":
-            product_to_cart = input("Enter product name: ")
+            product_to_cart = input("Введіть назву товару: ")
 
             if product_to_cart in products:
                 if products[product_to_cart]["amount"] > 0:
                     cart.append(product_to_cart)
                     products[product_to_cart]["amount"] -= 1
-                    print(f"{product_to_cart} added to cart.")
+                    print(f"{product_to_cart} додано до кошика.")
                 else:
-                    print("Product is out of stock.")
+                    print("Товар закінчився.")
             else:
-                print("Product not found.")
+                print("Товар не знайдено.")
 
         elif choice == "3":
             if not cart:
-                print("There is nothing to delete. Cart is empty.")
+                print("Немає чого видаляти. Кошик порожній.")
                 continue
 
-            print("Items in your cart:")
+            print("Товари у вашому кошику:")
 
             for item in cart:
                 print(f" - {item}")
 
             item_to_delete = input(
-                "Enter the name of the item you want to delete: "
+                "Введіть назву товару, який хочете видалити: "
             )
 
             if item_to_delete in cart:
                 cart.remove(item_to_delete)
                 products[item_to_delete]["amount"] += 1
-                print(f"{item_to_delete} removed from cart.")
+                print(f"{item_to_delete} видалено з кошика.")
             else:
-                print("Item not found in cart.")
+                print("Товар у кошику не знайдено.")
 
         elif choice == "4":
             if not cart:
-                print("Your cart is empty.")
+                print("Ваш кошик порожній.")
             else:
-                print("Items in your cart:")
+                print("Товари у вашому кошику:")
 
                 for item in cart:
                     print(
                         f" - {item}: "
-                        f"{products[item]['price']:.2f} UAH"
+                        f"{products[item]['price']:.2f} грн"
                     )
 
-                print(f"Total: {total_price():.2f} UAH")
+                print(f"Разом: {total_price():.2f} грн")
 
         elif choice == "0":
             for item in cart:
                 products[item]["amount"] += 1
 
             cart.clear()
-            print("Goodbye! Unpaid items were returned to stock.")
+            print("До побачення! Неоплачені товари повернуто на склад.")
             return
 
         else:
-            print("Invalid choice.")
+            print("Неправильний вибір.")
 
 
 def logged_as_user():
     while True:
-        print("========CATALOG========")
+        print("========КАТАЛОГ========")
 
         for product, info in products.items():
-            print(f"{product}: {info['price']:.2f} UAH")
+            print(f"{product}: {info['price']:.2f} грн")
 
-        print("Wanna add something to your cart?")
+        print("Бажаєте додати щось до кошика?")
 
         product_to_cart = input(
-            "Enter product name or type 'exit' if u wanna leave: "
+            "Введіть назву товару або 'вихід', щоб вийти: "
         )
 
         if product_to_cart in products:
             if products[product_to_cart]["amount"] > 0:
                 cart.append(product_to_cart)
                 products[product_to_cart]["amount"] -= 1
-                print(f"{product_to_cart} added to cart.")
+                print(f"{product_to_cart} додано до кошика.")
             else:
-                print("Product is out of stock.")
+                print("Товар закінчився.")
 
-        elif product_to_cart == "exit":
+        elif product_to_cart == "вихід":
             if cart:
                 after_delete_menu()
             else:
-                print("Your cart is empty. Goodbye!")
+                print("Ваш кошик порожній. До побачення!")
 
             return
 
         else:
-            print("Product not found.")
+            print("Товар не знайдено.")
 
 
 def main():
-    print("Welcome to the store!")
+    print("Ласкаво просимо до магазину!")
 
     account = int(
-        input("If u wanna login as admin - type 1, as guest - 2: ")
+        input("Увійти як адміністратор — 1, як гість — 2: ")
     )
 
     if account == 1:
-        password = input("Enter admin password: ")
+        password = input("Введіть пароль адміністратора: ")
 
         if password == admin_password:
-            print("Login successful. You are logged in as admin.")
-            print("========PRODUCTS LEFT========")
+            print("Вхід успішний. Ви увійшли як адміністратор.")
+            print("========ЗАЛИШКИ ТОВАРІВ========")
 
             for product, info in products.items():
-                print(f"{product}: {info['amount']} units left")
+                print(f"{product}: {info['amount']} шт. залишилося")
 
         else:
-            print("Incorrect password.")
+            print("Неправильний пароль.")
 
     elif account == 2:
         logged_as_user()
 
     else:
-        print("Invalid option.")
+        print("Неправильний варіант.")
 
 
 if __name__ == "__main__":
+    main()
+
     main()
